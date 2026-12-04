@@ -1,0 +1,25 @@
+{
+  "name": "auto-mas-cordis-storage",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "yarn@4.14.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack": "node scripts/pack.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@auto-mas/plugin-sdk": "0.1.0",
+    "@types/node": "24.19.2",
+    "cordis": "4.0.0-rc.13",
+    "schemastery": "3.18.0",
+    "typescript": "6.0.2"
+  }
+}

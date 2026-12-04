@@ -1,0 +1,30 @@
+name: Publish selected plugin
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: Plugin directory ID
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: corepack yarn install --immutable
+      - name: Build and publish the selected archive
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: |
+          [[ "$PLUGIN" =~ ^[a-z][a-z0-9-]*$ && -f "plugins/$PLUGIN/package.json" ]]
+          node scripts/build.mjs "$PLUGIN"
+          cd "plugins/$PLUGIN"
+          archive=$(npm pack --silent)
+          npm publish "$archive" --provenance --access public

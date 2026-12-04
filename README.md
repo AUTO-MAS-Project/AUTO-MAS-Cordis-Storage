@@ -12,8 +12,9 @@
 
 ```shell
 corepack yarn install --immutable
+corepack yarn typecheck
 corepack yarn build
-corepack yarn pack
+corepack yarn run pack
 ```
 
 源码入口为 `plugins/<id>/src/index.ts`，发行入口为 `dist/index.js`。归档和 SHA-512 清单位于 `release/`。
