@@ -17,4 +17,6 @@ corepack yarn build
 corepack yarn run pack
 ```
 
+本仓保留与锁文件校验值一致的官方 SDK 缓存。安装其余依赖使用正常的 npm 注册表。
+
 源码入口为 `plugins/<id>/src/index.ts`，发行入口为 `dist/index.js`。归档和 SHA-512 清单位于 `release/`。
