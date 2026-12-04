@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
@@ -78,7 +78,9 @@ async function vendorDependency(name, from, modules, ancestors = new Set()) {
   if (ancestors.has(directory)) throw new Error(`Cyclic storage client dependency: ${name}`)
   const target = join(modules, ...name.split('/'))
   await cp(directory, target, { recursive: true, dereference: true,
-    filter: source => join(directory, 'node_modules') !== source })
+    // Installed packages already contain their published files. Their own publish filters
+    // must not hide dependencies we place inside the driver archive later.
+    filter: source => source !== join(directory, 'node_modules') && !['.npmignore', '.gitignore'].includes(basename(source)) })
   const manifest = await readJson(join(directory, 'package.json'))
   const parents = new Set([...ancestors, directory])
   for (const dependency of Object.keys(manifest.dependencies ?? {})) {
