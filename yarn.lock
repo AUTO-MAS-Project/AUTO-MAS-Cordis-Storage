@@ -58,7 +58,7 @@ __metadata:
       optional: true
     vue:
       optional: true
-  checksum: 10c0/e817b775e52d2699e7a334e2fd8603a3714eccab51a7357de4f628428c775610780f89dd79b6a5c2079b1b4ceeaa7728df8d3bcc5a84f53471241d08151f7df3
+  checksum: 10c0/cdb08f259e24aa9b9c8c0d709298200648b9a1b8a42c1fd60bf7241c8a37ad58b190b67c315e78593a7d5379eef3ac1fb4b30fe5290b5b73122a0e1937c287cb
   languageName: node
   linkType: hard
 
