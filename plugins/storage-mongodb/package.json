@@ -1,0 +1,53 @@
+{
+  "name": "@auto-mas/auto-mas-plugin-storage-mongodb",
+  "version": "0.1.1",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "mas-development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "auto-mas-plugin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "MongoDB database driver for AUTO-MAS",
+  "mas": {
+    "hidden": false,
+    "category": "storage",
+    "description": {
+      "zh": "为 MAS 存储提供 MongoDB 后端",
+      "en": "MongoDB backend for MAS storage"
+    }
+  },
+  "autoMas": {
+    "id": "storage-mongodb",
+    "abi": 1,
+    "hostDependencies": {
+      "cordis": "4.0.0-rc.13",
+      "@auto-mas/plugin-sdk": "0.1.0"
+    }
+  },
+  "devDependencies": {
+    "mongodb": "7.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AUTO-MAS-Project/AUTO-MAS-Cordis-Storage.git",
+    "directory": "plugins/storage-mongodb"
+  },
+  "peerDependencies": {
+    "@auto-mas/plugin-sdk": "0.1.0"
+  }
+}
