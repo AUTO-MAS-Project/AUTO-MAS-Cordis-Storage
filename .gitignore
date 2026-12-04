@@ -2,7 +2,7 @@ node_modules/
 .yarn/*
 !.yarn/cache/
 .yarn/cache/*
-!.yarn/cache/@auto-mas-plugin-sdk-npm-0.1.0-7254928285-e817b775e5.zip
+!.yarn/cache/@auto-mas-plugin-sdk-npm-0.1.0-7254928285-10c0.zip
 dist/
 release/
 *.log
